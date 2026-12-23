@@ -181,3 +181,6 @@ footer { gap: 20px; margin: 28px 0 max(24px, env(safe-area-inset-bottom)); opaci
   .starlight { animation: none; opacity: .2 }
   .arrow, .listen a::before { transition: none }
 }
+@media (min-width: 801px) {
+  .caption { width: 69% }
+}
