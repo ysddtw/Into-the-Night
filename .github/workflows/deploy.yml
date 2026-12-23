@@ -1,25 +1,35 @@
-name: Import Into the Night source
+name: Deploy to GitHub Pages
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
+  workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
-  import:
-    if: github.event.before == 'b635022e08cba8ca3c28dd97f2c9bdce6e8a048b'
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Import the verified source archive
-        run: |
-          unzip -q Into-the-Night.zip -d "$RUNNER_TEMP/source"
-          cd "$RUNNER_TEMP/source/Into-the-Night"
-          cp -R .gitignore README.md app public scripts index.html nuxt.config.ts site.mjs package.json package-lock.json tsconfig.json "$GITHUB_WORKSPACE/"
-          cd "$GITHUB_WORKSPACE"
-          git rm Into-the-Night.zip
-          git add .gitignore README.md app public scripts index.html nuxt.config.ts site.mjs package.json package-lock.json tsconfig.json
-          test "$(git ls-files | wc -l)" -eq 31
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Add Into the Night streaming page and Nuxt sources'
-          git push origin HEAD:main
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate static site
+        run: npx nuxt generate
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
