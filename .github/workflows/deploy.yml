@@ -1,0 +1,25 @@
+name: Import Into the Night source
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.event.before == 'b635022e08cba8ca3c28dd97f2c9bdce6e8a048b'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the verified source archive
+        run: |
+          unzip -q Into-the-Night.zip -d "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source/Into-the-Night"
+          cp -R .gitignore README.md app public scripts index.html nuxt.config.ts site.mjs package.json package-lock.json tsconfig.json "$GITHUB_WORKSPACE/"
+          cd "$GITHUB_WORKSPACE"
+          git rm Into-the-Night.zip
+          git add .gitignore README.md app public scripts index.html nuxt.config.ts site.mjs package.json package-lock.json tsconfig.json
+          test "$(git ls-files | wc -l)" -eq 31
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Add Into the Night streaming page and Nuxt sources'
+          git push origin HEAD:main
