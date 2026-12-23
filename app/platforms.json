@@ -1,0 +1,57 @@
+[
+  {
+    "name": "Spotify",
+    "icon": "Spotify",
+    "href": "https://open.spotify.com/album/2chxrPTvgI1Ua0PkOanKuO"
+  },
+  {
+    "name": "Apple Music",
+    "icon": "Apple Music",
+    "href": "https://music.apple.com/tw/album/%E5%86%AC%E5%A4%9C-single/6850142712"
+  },
+  {
+    "name": "YouTube Music",
+    "icon": "Youtube Music",
+    "href": "https://music.youtube.com/watch?v=0q-rl78MbH8"
+  },
+  {
+    "name": "KKBOX",
+    "icon": "KKBOX",
+    "href": "https://www.kkbox.com/tw/tc/album/0q-zR2dAW0hFmQDgKX"
+  },
+  {
+    "name": "LINE MUSIC",
+    "icon": "LINE Music",
+    "href": "https://music-tw.line.me/album/8187183"
+  },
+  {
+    "name": "Amazon Music",
+    "icon": "Amazon Music",
+    "href": "https://music.amazon.com/albums/B0HW34JGMJ?trackAsin=B0HW2Z9GGS"
+  },
+  {
+    "name": "TIDAL",
+    "icon": "TIDAL",
+    "href": "https://listen.tidal.com/track/587692456"
+  },
+  {
+    "name": "iTunes",
+    "icon": "iTunes",
+    "href": "https://music.apple.com/tw/album/_/6850142712?i=6850142713&mt=1&app=itunes&ls=1"
+  },
+  {
+    "name": "QQ 音樂",
+    "icon": "QQ 音樂",
+    "href": "https://y.qq.com/n/ryqq_v2/albumDetail/003hDsHo36A96F"
+  },
+  {
+    "name": "酷狗音樂",
+    "icon": "酷狗音樂",
+    "href": "https://www.kugou.com/album/info/3ms8a28d/"
+  },
+  {
+    "name": "酷我音樂",
+    "icon": "酷我音樂",
+    "href": "https://www.kuwo.cn/play_detail/682639867"
+  }
+]
